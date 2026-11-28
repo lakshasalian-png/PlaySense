@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Register · PlaySense{% endblock %}
+{% block content %}
+<section class="auth card">
+  <p class="eyebrow">GET STARTED</p><h1>Create your account</h1>
+  <form method="post">
+    <label>Username</label><input name="username" required minlength="3">
+    <label>Password</label><input type="password" name="password" required minlength="6">
+    <button class="primary" type="submit">Register</button>
+  </form>
+  <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+{% endblock %}

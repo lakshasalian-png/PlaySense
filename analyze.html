@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Analyze · PlaySense{% endblock %}
+{% block content %}
+<div class="page-title"><p class="eyebrow">MOVEMENT ANALYSIS</p><h1>Start a session</h1><p class="muted">Upload a clear video showing your full body from head to feet.</p></div>
+<section class="card form-card">
+<form method="post" enctype="multipart/form-data">
+  <label for="activity">Choose activity</label>
+  <select id="activity" name="activity" required>
+    <option value="squat">Squats</option><option value="lunge">Lunges</option><option value="vertical_jump">Vertical jumps</option>
+  </select>
+  <label for="video">Choose video</label><input id="video" type="file" name="video" accept=".mp4,.mov,.avi,.mkv,video/*" required>
+  <p class="hint">Accepted formats: MP4, MOV, AVI and MKV. Maximum file size: 150 MB.</p>
+  <button class="primary" type="submit">Upload and analyze</button>
+</form>
+</section>
+<div class="notice"><b>Recording tips</b><ul><li>Keep your whole body inside the camera frame.</li><li>Use good lighting and a steady camera.</li><li>For squats and lunges, a side view is useful.</li><li>Start with a short video of 10–30 seconds.</li></ul></div>
+<p class="small muted">Live webcam recording is a planned extension in this starter version; video upload analysis is implemented.</p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard · PlaySense{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">YOUR MOVEMENT WORKSPACE</p><h1>Hello, {{ session.username }}!</h1>
+  <p class="muted">Analyse a recorded exercise video and review your movement summary.</p>
+  <a class="button primary" href="{{ url_for('analyze') }}">Start analysis</a></div>
+  <div class="hero-mark">PS</div>
+</section>
+<div class="section-head"><h2>Recent sessions</h2><a href="{{ url_for('history') }}">View all</a></div>
+{% if recent %}
+<div class="table-wrap"><table><tr><th>Activity</th><th>Repetitions</th><th>Average knee angle</th><th>Date</th></tr>
+{% for item in recent %}<tr><td>{{ item.activity.replace('_',' ').title() }}</td><td>{{ item.reps }}</td><td>{{ item.average_knee_angle if item.average_knee_angle is not none else '—' }}°</td><td>{{ item.created_at }}</td></tr>{% endfor %}
+</table></div>
+{% else %}<div class="card empty">No analysis sessions yet. Select <b>Start analysis</b> to try your first video.</div>{% endif %}
+{% endblock %}

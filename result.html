@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Analysis result · PlaySense{% endblock %}
+{% block content %}
+<div class="page-title"><p class="eyebrow">SESSION COMPLETE</p><h1>Analysis summary</h1><p class="muted">{{ activity.replace('_',' ').title() }} · {{ result.duration_seconds }} seconds</p></div>
+<div class="stats">
+ <div class="stat card"><span>Repetitions detected</span><strong>{{ result.reps }}</strong></div>
+ <div class="stat card"><span>Average knee angle</span><strong>{{ result.average_knee_angle if result.average_knee_angle is not none else '—' }}{% if result.average_knee_angle is not none %}°{% endif %}</strong></div>
+ <div class="stat card"><span>Landmark visibility</span><strong>{{ result.visibility_percent }}%</strong></div>
+</div>
+<section class="card"><h2>Suggestions</h2><ul class="feedback">{% for item in result.feedback %}<li>{{ item }}</li>{% endfor %}</ul></section>
+<section class="card"><h2>Video submitted</h2><p class="muted">{{ filename }}</p><video class="video" controls src="{{ url_for('uploaded_file', filename=filename) }}"></video></section>
+<div class="actions"><a class="button primary" href="{{ url_for('analyze') }}">Analyze another video</a><a class="button secondary" href="{{ url_for('history') }}">View history</a></div>
+<p class="small muted">Results are estimates based on visible landmarks and simple demonstration rules. They are not a medical diagnosis or a validated assessment of injury risk.</p>
+{% endblock %}
